@@ -66,8 +66,11 @@ export function reference<T extends Referencable<any>, M extends ReferenceMeta>(
 
         }
 
-        if (!prototype[REFERENCE_INITIALIZERS]) {
-            prototype[REFERENCE_INITIALIZERS] = [];
+        // Each class needs its own list: a plain lookup would also find the list
+        // inherited from the superclass and push this reference into it.
+        // Start from a copy of the inherited list so the superclass's references are kept.
+        if (!Object.prototype.hasOwnProperty.call(prototype, REFERENCE_INITIALIZERS)) {
+            prototype[REFERENCE_INITIALIZERS] = [...(prototype[REFERENCE_INITIALIZERS] ?? [])];
         }
         (prototype[REFERENCE_INITIALIZERS] as Array<(this: any) => void>)
             .push(function (this: any) {
