@@ -20,17 +20,15 @@ implements ReLinkContainer<T, P> {
     }
 
     addWithoutTypeCheck(item: T): boolean {
-        let res = ListUpdater.addToListIfMissing(item, this._instance)
-        if (res) {
-            if(this.inverseName !== undefined) {
-                return item[REFERENCE_INTERNAL_API].addToReference(this.inverseName, this._parent)
-            } else {
-                item[REFERENCE_INTERNAL_API].registerIncomingLink(this);
-            }
-            return true;
-        } else {
+        if (!ListUpdater.addToListIfMissing(item, this._instance)) {
             return false;
         }
+        if(this.inverseName !== undefined) {
+            item[REFERENCE_INTERNAL_API].addToReference(this.inverseName, this._parent);
+        } else {
+            item[REFERENCE_INTERNAL_API].registerIncomingLink(this);
+        }
+        return true;
     }
 
     override toJson(ctx: SerializationContext): Ref[] {
