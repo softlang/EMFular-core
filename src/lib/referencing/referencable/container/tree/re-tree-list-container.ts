@@ -44,8 +44,7 @@ implements ReTreeChildrenContainer<T> {
             return false;
         } else {
             item[REFERENCE_INTERNAL_API].setParentContainer(this);
-            oldParent?.remove(item)
-            return ListUpdater.addToListIfMissing(item, this._instance)
+            return ListUpdater.addToListIfMissing(item, this._instance);
         }
     }
 

@@ -35,6 +35,9 @@ implements ReTreeChildrenContainer<T> {
         if(item == this._instance) {
             return false;
         } else {
+            if (this._instance) {
+                this.remove(this._instance);
+            }
             item[REFERENCE_INTERNAL_API].setParentContainer(this);
             this._instance = item;
             return true;
