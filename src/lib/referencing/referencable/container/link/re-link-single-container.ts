@@ -24,6 +24,7 @@ implements ReLinkContainer<T, P> {
             this._instance = instance;
             instance[REFERENCE_INTERNAL_API].addToReference(this.inverseName, this._parent)
         } else {
+            this._instance?.[REFERENCE_INTERNAL_API].unregisterIncomingLink(this);
             this._instance = instance;
             instance[REFERENCE_INTERNAL_API].registerIncomingLink(this);
         }
